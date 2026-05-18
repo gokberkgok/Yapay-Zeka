@@ -1,0 +1,1179 @@
+1
+1
+VERİ MADENCİLİĞİ
+Demetleme Yöntemleri
+Doç. Dr. Ramazan YILMAZ
+2
+Konular
+ Demetleme işlemleri
+ Demetleme tanımı
+ Demetleme uygulamaları
+ Demetleme Yöntemleri
+ Bölünmeli Yöntemler
+ Hiyerarşik Yöntemler
+ Yoğunluk Tabanlı Yöntemler
+ Model Tabanlı Yöntemler
+3
+Demetleme
+ Nesneleri demetlere (gruplara) ayırma
+ Demet: birbirine benzeyen nesnelerden oluşan grup
+ Aynı demetteki nesneler birbirine daha çok benzer
+ Farklı demetlerdeki nesneler birbirine daha az benzer
+Farklı demetlerdeki 
+nesneler arasındaki 
+uzaklığı en büyütmeAynı demet içindeki 
+nesneler arasındaki 
+uzaklığı en küçültme
+4
+Demetleme
+ Gözetimsiz öğrenme:
+Hangi nesneni
+n hangi
+sınıfa a
+it olduğu ve sınıf
+sayısı bell
+i değil
+ Uygulamaları:
+ verinin dağılımını anlama
+ başka veri madenciliği
+uygulamaları içi
+n ön
+hazırlık
+5
+Demetleme Uygulamaları
+ Örüntü tanıma
+ Görüntü işleme
+ Ekonomi
+ Aykırılıkları belirleme
+ WWW
+ Doküman demetleme
+ Kullanıcı davranışlarını demetleme
+ Kullanıcıları demetleme
+ Diğer veri madenciliği algoritmaları için bir önişleme
+adımı
+ Veri azaltma – demet içindeki nesnelerin temsil edilmesi
+için demet merke
+zlerinin kullanılması
+6
+Veri Madenciliğinde Demetleme
+ Ölçeklenebilirlik
+ Farklı tipteki niteliklerden oluşan nesneleri demetleme
+ Farklı şekillerdeki demetleri oluşturabilme
+ En az sayıda giriş parametresi gereksinimi
+ Hatalı veriler ve aykırılıklardan en az etkilenme
+ Model oluşturma sırasında örneklerin sırasından
+etkilenm
+eme
+ Çok boyutlu veriler üzerinde çalışma
+ Kullanıcıların kısıtlarını göz önünde bulundurma
+ Sonucun yorumlanabilir ve anlaşılabilir olması
+2
+7
+İyi Demetleme
+ İyi demetleme yöntemiyle elde edilen demetlerin özellikleri
+ aynı demet içindeki nesneler arası benzerlik fazla
+ farklı demetlerde bulunan nesneler arası benzerlik az
+ Oluşan demetlerin kalitesi seçilen benzerlik ölçütüne ve bu ölçütün 
+gerçeklenmesine bağlı
+ Uzaklık / Benzerlik nesnelerin nitelik tipine göre değişir
+ Nesneler arası benzerlik: s(i,j)
+ Nesneler arası uzaklık: d(i,j) = 1 – s(i,j)
+ İyi bir demetleme yöntemi veri içinde gizlenmiş örüntüleri bulabilmeli
+ Veriyi gruplama için uygun demetleme kriteri bulunmalı
+ demetleme = aynı demetteki nesneler arası benzerliği en büyüten, 
+farklı demetlerdeki nesneler arası benzerliği en küçülten fonksiyon
+ Demetleme sonucunun kalitesi seçilen demetlerin şekline ve temsil 
+edilme yöntemine bağlı
+8
+Farklı Demetler
+Demet sayısı
+4 demet2 demet
+6 demet
+9
+Temel Demetleme Yaklaşımları
+ Bölünmeli yöntemler: Veriyi bölerek, her grubu
+belirlenmiş bir kritere göre değerlendirir
+ Hiyerarşik yöntemler: Veri kümelerini (ya da
+nesneleri) önceden belirlenmiş bir kritere göre
+hiyerarşik o
+larak ayırır
+ Yoğunluk tabanlı yöntemler: Nesnelerin
+yoğunluğun
+a göre demetleri oluşturur
+ Model tabanlı yöntemler: Her demetin bir
+modele uyduğu varsayılır. Amaç bu modellere
+uyan veri
+leri gruplamak
+10
+Konular
+ Demetleme işlemleri
+ Demetleme tanımı
+ Demetleme uygulamaları
+ Demetleme Yöntemleri
+ Bölünmeli Yöntemler
+ K-means demetleme yöntemi
+ K-medoids demetleme yöntemi
+ Hiyerarşik Yöntemler
+ Yoğunluk Tabanlı Yöntemler
+ Model Tabanlı Yöntemler
+11
+Bölünmeli Yöntemler
+ Amaç: n nesneden oluşan bir veri kümesini (D) k (k≤n)
+demete ayırma
+k
+ her demette en az bir nesne bulunmalı
+ her nesne sadece bir demette bulunmalı
+ Yöntem: Demetleme kriterini en büyütücek şekilde D
+veri kümesi k gruba ayırma
+ Global çözüm: Mümkün olan tüm gruplamaları yaparak
+en iyisini seçme (
+NP karmaşık)
+ Sezgisel çözüm: k-means ve k-medoids
+ k-means (MacQueen’67): Her demet kendi merkezi ile temsil 
+edilir
+ k-medoids veya PAM (Partition around medoids) (Kaufman & 
+Rousseeuw’87): Her demet, demette bulunan bir nesne ile
+temsil edilir
+12
+Bölünmeli Demetleme
+Veri kümesi Bölünmeli demetleme
+3
+13
+K-means Demetleme
+ Bilinen bir k değeri için k-means demetleme
+al
+goritmasının 4 aşaması vardır:
+1. Veri kümesi k altkümeye ayrılır (her demet bir altküme)
+2. Her demetin ortalaması hesaplanır: merkez nokta
+(demet
+teki nesnelerin niteliklerinin ortalaması)
+3. Her nesne en yakın merkez noktanın olduğu demete
+dahil edilir
+4. Nesnelerin demetlenmesinde değişiklik olmayana kadar
+adım 2’
+ye geri dönülür.
+14
+K-means Demetleme Yöntemi
+ Örnek
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+012345678 9 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0123456789 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+012345 6789 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+012 34567 89 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23456789 1 0
+k=2
+k noktayı demetlerin 
+merkezi olarak 
+rasgele seç
+Her 
+nesneyi 
+en 
+yakın 
+merkezi 
+olan 
+demete 
+dahil et
+demet 
+merkezlerini 
+yeniden 
+hesapla
+demet 
+merkezlerini 
+yeniden 
+hesapla
+yeniden demetle
+yeniden demetle
+15
+k-means Demetleme Yöntemi
+ Demet sayısının belirlenmesi gerekir
+ Başlangıçta demet merkezleri rasgele belirlenir
+ Her uygulamada farklı demetler oluşabilir
+ Uzaklık ve benzerlik Öklid uzaklığı, kosinüs benzerliği gibi
+yöntemlerle ölçülebilir
+ Az sayıda tekrarda demetler oluşur
+ Yakınsama koşulu çoğunlukla az sayıda nesnenin demet 
+değiştirmesi şekline dönüştürülür
+ Karmaşıklığı:
+ Yer karmaşıklığı - O((n+k) d)
+ Zaman karmaşıklığı - O(ktnd)
+k: demet sayısı, t: tekrar sayısı, n: nesne sayısı, d: nitelik sayısı
+Demetleme
+16
+K-Means: İki Farklı Demetleme
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Lokal optimum
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Optimal 
+Veri Kümesi
+17
+K-Means Demetleme Yöntemini 
+Değerlendirme
+ Yaygın olarak kullanılan yöntem hataların karelerinin toplamı
+(Sum of Squared Error SSE)
+ Nesnelerin bulundukları demetin merkez noktalarına olan 
+uzaklıklarının karelerinin toplamı
+x: Ci demetinde bulunan bir nesne, mi : Ci demetinin merkez noktası
+ Hataların karelerinin toplamını azaltmak için k demet sayısı
+artırılabilir
+ Küçük k ile iyi bir demetleme, büyük k ile kötü bir demetlemeden 
+daha az SSE değerine sahip olabilir.
+ Başlangıçi ç i n  f a r k lı merkez noktaları seçerek farklı
+demetlemeler oluşturulur
+ En az SSE değerini sahip olan demetleme seçilir
+∑∑
+=∈
+=
+K
+iC x
+i
+i
+x m distSSE
+1
+2 ) , (
+18
+Merkez Noktaların Seçimi
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 1
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 2
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 3
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 4
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 5
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 6
+4
+19
+Merkez Noktaların Seçimi
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 1
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 2
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 3
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 4
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 5
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 6
+20
+Merkez Noktaların Seçimi
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 1
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 2
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 3
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 4
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 5
+21
+Merkez Noktaların Seçimi
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 1
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 2
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 3
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 4
+-2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+0
+0.5
+1
+1.5
+2
+2.5
+3
+x
+y
+Iteration 5
+22
+K-Means Demetleme Çeşitleri 
+ K-Means demetlemeye başlamadan önce yapılanlar
+ Veri kümesini örnekleyerek hiyerarşik demetleme yap.
+Oluşan k demetin ortalamasını başlangıçi ç i n  m e r k e z  
+nokta seç
+ Başlangıçta k’dan fazla merkez nokta seç. Daha sonra
+bunlar arasından k tane seç.
+ K-Means demetleme işlemi sonrasında yapılanlar
+ Küçük demetleri en yakın başka demetlere dahil et
+ En büyük toplam karesel hataya sahip olan demeti böl
+ Merkez noktaları birbirine en yakın demetleri birleştir
+ Toplam karesel hatada en az artışa neden olacak iki
+demeti birleştir
+23
+K-Means Demetleme Algoritmasının 
+Özellikleri
+ Gerçeklemesi kolay
+ Karmaşıklığı diğer demetleme yöntemlerine
+göre az
+ K-Means algoritması bazı durumlarda iyi sonuç
+vermeyebilir
+ Veri grupları farklı boyutlarda ise
+ Veri gruplarının yoğunlukları farklı ise
+ Veri gruplarının şekli küresel değilse
+ Veri içinde aykırılıklar varsa
+24
+Konular
+ Demetleme işlemleri
+ Demetleme tanımı
+ Demetleme uygulamaları
+ Demetleme Yöntemleri
+ Bölünmeli Yöntemler
+ K-means demetleme yöntemi
+ K-medoids demetleme yöntemi
+ Hiyerarşik Yöntemler
+ Yoğunluk Tabanlı Yöntemler
+ Model Tabanlı Yöntemler
+
+5
+25
+K-Medoids Demetleme Yöntemi
+ Her demeti temsil etmek için demet içinde orta
+nokta o
+lan nesne seçilir.
+ 1, 3, 5, 7, 9 ortalama:
+ 1, 3, 5, 7, 1009 ortalama
+ 1, 3, 5, 7, 1009 orta nokta
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0123456789 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0123456789 1 0
+5
+205
+5
+26
+K-Medoids Demetleme Yöntemi
+ PAM (Partitioning Araound Medoids 1987)
+1. Başlangıçta k adet nesne demetleri temsil etmek üzere rasgele seçilir xik
+2. Kalan nesneler en yakın merkez nesnenin bulunduğu demete dahil edilir
+3. Merkez nesne olmayan rasgele bir nesne seçilir xrk
+4. xrk merkez nesne olursa toplam karesel hatanın ne kadar değiştiği bulunur
+5. TCik<0 ise Ork merkez nesne olarak atanır.
+6. Demetlerde değişiklik oluşmayana kadar 3. adıma geri gidilir.
+ Küçük veri kümeleri için iyi sonuç verebilir, ancak büyük veri
+kümeleri
+ için uygun değil
+ CLARA (Kaufmann & Rousseeuw, 1990)
+ CLARANS (Ng & Han, 1994)
+∑∑
+==
+− − − =
+kkn
+j
+n
+j
+jk rkjk ikik x x x x TC
+11
+22 ) ( ) ( nk: k demeti içindeki nesne sayısı
+xjk: k demeti içindeki j. nesne
+27
+Konular
+ Demetleme işlemleri
+ Demetleme tanımı
+ Demetleme uygulamaları
+ Demetleme Yöntemleri
+ Bölünmeli Yöntemler
+ Hiyerarşik Yöntemler
+ Yoğunluk Tabanlı Yöntemler
+ Model Tabanlı Yöntemler
+Adım4 Adım3 Ad ım2 Adım1
+28
+Hiyerarşik Demetleme
+ Demet sayısının belirlenmesine gerek yok
+ Sonlanma kriteri belirlenmesi gerekiyor
+agglomerative:
+Aşağıdan yukarıya
+(AGNES)
+divisive:
+yukarıdan aşağıya
+(DIANA)
+Adım0 Adım1 Adım2 Adım3 Adım4
+b
+d
+c
+e
+a a b
+d e
+c d e
+a b c d e
+29
+Hiyerarşik Yöntemler
+ AGNES (AGglomerative NESting):
+ Kaufmann ve Rousseeuw tarafından 1990 yılında önerilmiştir.
+ Birinci adımda her nesne bir demet oluşturur.
+ Aralarında en az uzaklık bulunan demetler her adımda
+bi
+rleştirilir.
+ Bütün nesneler tek bir demet içinde kalana kadar ya da istenen 
+sayıda demet elde edene kadar birleştirme işlemi devam eder.
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23 45 67 89 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23 45 67 89 1 0 0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23 45 67 89 1 0
+30
+Hiyerarşik Yöntemler
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23 45 67 89 1 0 0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23 45 67 89 1 0
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+01 23 45 67 89 1 0
+ DIANA (DIvisive ANAlysis):
+ Kaufmann ve Rousseeuw tarafından 1990 yılında önerilmiştir.
+ AGNES’in yaptığı işlemlerin tersini yapar.
+ En sonunda her nesne bir demet oluşturur.
+ Her nesne ayrı bir demet oluşturana ya da istenilen demet sayısı
+elde edene kadar ayrılma işlemi devam eder.
+6
+31
+Hiyerarşik Demetleme
+ Dendogram: Demetler hiyerarşik olarak ağaç yapısı şeklinde
+görüntülenebilir
+ Ara düğümler çocuk düğümlerdeki demetlerin birleşmesiyle elde
+edil
+ir
+ Kök: bütün nesnelerden oluşan tek demet
+ Yapraklar: bir nesneden oluşan demetler
+ Dendogram istenen seviyede kesilerek demetler elde edilir
+1 3 2 5 4 60
+0.05
+0.1
+0.15
+0.2
+1
+2
+3
+4
+5
+6
+1
+234
+5
+32
+Aşağıdan Yukarıya Demetleme
+ Algoritma
+1. Uzaklık matrisini hesapla
+2. Her nesne bir demet
+3. Tekrarla
+4. En yakın iki demeti birleştir
+5. Uzaklık matrisini yeniden hesapla
+6. Sonlanma: Tek bir demet kalana kadar
+ Uzaklık matrisini hesaplarken farklı yöntemler
+fa
+rklı demetleme sonuçlarına neden olurlar
+33
+p1
+p3
+p5
+p4
+p2
+p1 p2 p3 p4 p5
+. . .
+.
+.
+.
+ MIN (Tek Bağ)
+ MAX (Tam Bağ)
+ Ortalama
+ Merkezler arası uzaklık
+Benzerlik
+Uzaklık Matrisi
+Demetler Arası Uzaklık
+34
+p1
+p3
+p5
+p4
+p2
+p1 p2 p3 p4 p5
+. . .
+.
+.
+. Uzaklık Matrisi
+ MIN (Tek Bağ)
+ MAX (Tam Bağ)
+ Ortalama
+ Merkezler arası uzaklık
+Demetler Arası Uzaklık
+35
+p1
+p3
+p5
+p4
+p2
+p1 p2 p3 p4 p5
+. . .
+.
+.
+. Uzaklık Matrisi
+ MIN (Tek Bağ)
+ MAX (Tam Bağ)
+ Ortalama
+ Merkezler arası uzaklık
+Demetler Arası Uzaklık
+36
+p1
+p3
+p5
+p4
+p2
+p1 p2 p3 p4 p5
+. . .
+.
+.
+. Uzaklık Matrisi
+ MIN (Tek Bağ)
+ MAX (Tam Bağ)
+ Ortalama
+ Merkezler arası uzaklık
+Demetler Arası Uzaklık
+7
+37
+p1
+p3
+p5
+p4
+p2
+p1 p2 p3 p4 p5
+. . .
+.
+.
+. Uzaklık Matrisi
+××
+ MIN (Tek Bağ)
+ MAX (Tam Bağ)
+ Ortalama
+ Merkezler arası uzaklık
+Demetler Arası Uzaklık
+38
+Farklı Uzaklık Yöntemlerinin Etkisi
+Ortalama
+MIN MAX
+1
+2
+3
+4
+5
+6
+1
+2
+5
+3
+4
+1
+2
+3
+4
+5
+6
+1
+25
+3
+41
+2
+3
+4
+5
+6
+1
+2
+3
+4
+5
+39
+Hiyerarşik Demetleme Yöntemlerinin 
+Özellikleri
+ Demetleme kriteri yok
+ Demet sayılarının belirlenmesine gerek yok
+ Aykırılıklardan ve hatalı verilerden etkilenir
+ Farklı boyuttaki demetleri oluşturmak problemli
+olab
+ilir
+ Yer karmaşıklığı – O(n2)
+ Zaman karmaşıklığı –O ( n2logn)
+n : nesne sayısı
+40
+Konular
+ Demetleme işlemleri
+ Demetleme tanımı
+ Demetleme uygulamaları
+ Demetleme Yöntemleri
+ Bölünmeli Yöntemler
+ Hiyerarşik Yöntemler
+ Yoğunluk Tabanlı Yöntemler
+ Model Tabanlı Yöntemler
+41
+Yoğunluk Tabanlı Yöntemler
+ Demetleme nesnelerin yoğunluğuna göre yapılır.
+ Başlıca özellikleri:
+ Rasgele şekillerde demetler üretilebilir.
+ Aykırı nesnelerden etkilenmez.
+ Algoritmanın son bulması için yoğunluk parametresinin
+verilmesi gerekir
+.
+ Başlıca yoğunluk tabanlı yöntemler:
+ DBSCAN: Ester, et al. (KDD’96)
+ OPTICS: Ankerst, et al (SIGMOD’99).
+ DENCLUE: Hinneburg & D. Keim (KDD ’98)
+ CLIQUE: Agrawal, et al. (SIGMOD’98)
+42
+DBSCAN
+ İki parametre:
+ Eps: En büyük komşuluk yarıçapı
+ MinPts: Eps yarıçaplı komşuluk bölgesinde bulunan en
+az
+ nesne sayısı
+ Neps(p):  {q∈D | d(p,q)≤Eps}
+ Doğrudan erişilebilir nesne: Eps ve MinPts koşulları
+altında bir q nesnesinin  doğrudan erişilebilir bir p
+nesnesi şu şartları sağlar:
+ p∈Neps(q)
+ q nesnesinin çekirdek nesne koşulunu sağlaması
+Neps(q)≥MinPts p
+q
+MinPts = 5
+Eps = 1 cm
+8
+43
+DBSCAN
+ Erişilebilir nesne:
+ Eps ve MinPts koşulları altında q
+nesnesinin erişilebilir bir p nesnesi 
+olması için: 
+ p1,p2,...,pn nesne zinciri olması,
+ p1=q, pn=p, 
+ pi nesnesinin doğrudan erişilebilir 
+nesnesi:pi+1
+ Yoğunluk bağlantılı Nesne:
+ Eps ve MinPts koşulları altında q
+nesnesinin yoğunluk bağlantılı
+nesnesi p şu koşulları sağlar:
+ p ve q nesneleri Eps ve MinPts
+koşulları altında bir o nesnesinin 
+erişilebilir nesnesidir.
+p
+q p1
+pq
+o
+44
+Yoğunluk Tabanlı Yöntemler: DBSCAN
+ Veri tabanındaki her nesnenin Eps yarıçaplı komşuluk
+b
+ölgesi araştırılır.
+ Bu bölgede MinPts’den daha fazla nesne bulunan p
+nesnesi çekirdek nesne olacak şekilde demetler
+oluşturulur.
+ Çekirdek nesnelerin doğrudan erişilebilir nesneleri
+bulunur.
+ Yoğunluk bağlantılı demetler birleştirilir.
+ Hiçbir yeni nesne bir demete eklenmezse işlem sona
+er
+er.
+ Yer karmaşıklığı – O(n)
+ Zaman karmaşıklığı – O(nlogn)
+n: nesne sayısı
+45
+Konular
+ Demetleme işlemleri
+ Demetleme tanımı
+ Demetleme uygulamaları
+ Demetleme Yöntemleri
+ Bölünmeli Yöntemler
+ Hiyerarşik Yöntemler
+ Yoğunluk Tabanlı Yöntemler
+ Model Tabanlı Yöntemler
+46
+Model Tabanlı Demetleme Yöntemleri
+ Veri kümesi için öngörülen matematiksel model
+en uygun hale getiriliyor.
+ Verinin genel olarak belli olasılık dağılımlarının
+karışımından geldiği kabu
+l edilir.
+ Model tabanlı demetleme yöntemi
+ Modelin yapısının belirlenmesi
+ Modelin parametrelerinin belirlenmesi
+ Örnek EM (Expectation Maximization)
+Algoritması
+47
+Model Tabanlı Demetleme Yöntemleri
+ İstatistiksel yaklaşım:
+ K nesneden oluşan bir veri kümesi  D={x1,x2,...,xK}
+ her xi (i∈[1,...K]) nesnesi Θ parametre kümesiyle tanımlanan bir olasılık 
+dağılımından oluşturulur.
+ Olasılık dağılımının, cj∈C={c1, c2, ...,cG} şeklinde G adet bileşeni vardır.
+ Her Θg,  g∈[1, ...,G] parametre kümesi g bileşeninin olasılık dağılımını
+belirleyen, Θ kümesinin ayrışık bir alt kümesidir.
+ Herhangi bir xi nesnesi öncelikle, p(cg|Θ) = τg, (ΣG τg=1 olacak şekilde) 
+bileşen katsayısına (ya da bileşenin seçilme olasılığına) göre bir bileşene 
+atanır. 
+ Bu bileşen p(xi|cg; Θg) olasılık dağılımına göre xi değişkenini oluşturur.
+ Böylece bir xi nesnesinin bu model için olasılığı bütün bileşenlerin 
+olasılıklarının toplamıyla ifade edilebilir: 
+) ; | ( ) | (
+) ; | ( ) | ( ) | (
+1
+1
+g g i
+G
+g
+gi
+g g i
+G
+g
+gi
+c px p
+c p c px p
+ΘxΘ
+ΘxΘΘ
+∑
+∑
+=
+=
+=
+=
+τ
+48
+Model Tabanlı Demetleme Problemi
+ Model parametrelerinin belirlenmesi
+ Maximum Likelihood (ML) yaklaşımı
+ Maximum Aposteriori (MAP) yaklaşımı
+ Uygulamada her ikisinin logaritması
+∏∑
+= =
+Θ=Θ Θ
+K
+i
+G
+g
+g g i gGGML c x pD
+1 1
+11 ) , | () | ,..., ; ,..., (ττ τl
+∏∑
+= =
+Θ Θ=Θ Θ
+K
+i
+G
+g
+g g i g
+GGMAP
+D p
+p c x pD
+1 1
+11
+) (
+) ( ) , | () | ,..., ; ,..., (ττ τl
+()
+()∑∑
+∑∑
+==
+==
+Θ + Θ=Θ Θ
+Θ=Θ Θ
+K
+i
+G
+g
+g g i gGG
+K
+i
+G
+g
+g g i gGG
+pc x pDL
+c x pDL
+11
+11
+11
+11
+) ( ln ) , | ( ln ) | ,..., ; ,..., (
+) , | ( ln ) | ,..., ; ,..., (
+ττ τ
+ττ τ
+9
+49
+EM Algoritması
+ Veri kümesi: D={x1,x2,...,xK}
+ Gizli değişkenler H={z1,z2,...,zK} (her nesnenin hangi demete
+da
+hil olduğu bilgisi)
+ Verinin eksik olduğu durumda, tam verinin beklenen değeri
+hesaplanır:
+ EM Algoritmasının adımları:
+ Θ’i ç i n  b aşlangıçd eğerleri atama
+ (E) Expectation: Q(Θ| Θ’) hesaplanması
+ (M) Maximization: argmax Q(Θ| Θ’)
+] ln ) | ( [ln ) | (
+) ' , | ) | , ( [ ) ' , (
+11
+∑∑
+==
++=
+Θ Θ= Θ Θ
+K
+i
+gg i
+G
+g
+i g
+c
+c x p x c p
+D H D L EQ
+τ

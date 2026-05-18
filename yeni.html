@@ -1,0 +1,876 @@
+<div
+  style="max-width: 900px; margin: 0 auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #2c3e50; line-height: 1.7; background-color: #f8f9fa; padding: 0;">
+  <div
+    style="text-align: center; padding: 40px 30px; border-bottom: 3px solid #8B0000; margin-bottom: 40px; background: #f8f9fa;">
+    <div style="margin-bottom: 25px;"><a
+        style="margin: 5px; padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 2px solid #8B0000; background: #8B0000; color: #ffffff;"
+        href="https://drive.google.com/file/d/12g2p5hSH2oHJIsjVFtoySHx_J3Ef5PKO/view?usp=sharing"
+        target="_blank" rel="noreferrer noopener">Dataset İndirin</a> <a
+        style="margin: 5px; padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 2px solid #8B0000; background-color: transparent; color: #8b0000;"
+        href="https://docs.google.com/document/d/17Gi73kGfOcI_9gcEwZfCkN_8DVxkjXoM2o3Up0zmZY0/edit?usp=sharing"
+        target="_blank" rel="noreferrer noopener">Yapay Zeka ile Etkileşimi Gör
+      </a><a
+        style="margin: 5px; padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 2px solid #8B0000; background: #8B0000; color: #ffffff;"
+        href="https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset">Dataset
+        Linki</a></div>
+    <h2
+      style="color: #8b0000; font-size: 28px; margin: 0 0 15px 0; font-weight: bold; letter-spacing: 0.3px;">
+      Araç Verilerine Göre Fiyat Tahmin Edici</h2>
+    <div style="font-size: 15px; color: #555; margin: 8px 0; font-weight: 500;">
+      <strong style="color: #2c3e50;">Proje Adı:</strong> İkinci El Araç Fiyat
+      Tahmin Sistemi</div>
+    <div style="font-size: 15px; color: #555; margin: 8px 0; font-weight: 500;">
+      <strong style="color: #2c3e50;">Kullanılan Veri Seti:</strong> Used Car
+      Price Prediction Dataset (Kaggle)</div>
+    <div
+      style="margin-top: 20px; font-size: 14px; color: #555; background: #f8f9fa; padding: 15px 20px; border-radius: 8px; border-left: 4px solid #8B0000;">
+      <strong style="color: #2c3e50; font-size: 15px;">Proje
+        Ekibi:</strong><br><span style="font-weight: 500;">23010708015 - Selen
+        Havva DOKANAK</span><br><span style="font-weight: 500;">23010708019 -
+        Gökberk GÖK</span></div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #f0f8ff; padding: 20px 25px; border-bottom: 2px solid #b3cde3; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        1. Hafta: Proje Tanıtımı ve Akademik Plan</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <p
+        style="margin-top: 0; margin-bottom: 20px; font-weight: 500; color: #555;">
+        <strong style="color: #2c3e50;">Veri Seti Özellikleri
+          (Nitelikler):</strong> brand, model, model_year, milage, fuel_type,
+        engine, transmission, ext_col, int_col, accident, clean_title, price</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Veri Seti Sütunlarının Detaylı Açıklaması</h4>
+      <table
+        style="border-collapse: collapse; width: 100%; text-align: left; margin-bottom: 20px; background-color: #ffffff;"
+        border="1">
+        <thead>
+          <tr style="background: #8B0000; color: #ffffff;">
+            <th
+              style="padding: 12px; font-weight: 600; border: 1px solid #ddd;">
+              Nitelik (Sütun Adı)</th>
+            <th
+              style="padding: 12px; font-weight: 600; border: 1px solid #ddd;">
+              Veri Tipi (Ön İşleme Sonrası)</th>
+            <th
+              style="padding: 12px; font-weight: 600; border: 1px solid #ddd;">
+              Açıklama</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #fafafa;">
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>brand</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın üretici
+              markası (örn. Ford, Hyundai, BMW).</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>model</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın spesifik
+              modeli ve donanım paketi (örn. Palisade SEL).</td>
+          </tr>
+          <tr style="background-color: #fafafa;">
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>model_year</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Sayısal (Integer)
+            </td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın üretim
+              yılı (örn. 2013, 2021).</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>milage</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Sayısal (Float)
+            </td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın mil
+              cinsinden yaptığı toplam kilometre. (İlk adımda metinden sayıya
+              dönüştürdük).</td>
+          </tr>
+          <tr style="background-color: #fafafa;">
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>fuel_type</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın kullandığı
+              yakıt türü (örn. Gasoline, Hybrid, E85 Flex Fuel).</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>engine</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Motor hacmi,
+              silindir sayısı ve beygir gücü (HP) gibi detaylı motor
+              özellikleri.</td>
+          </tr>
+          <tr style="background-color: #fafafa;">
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>transmission</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Vites/Şanzıman
+              tipi (örn. 6-Speed A/T, Automatic).</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>ext_col</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın dış gövde
+              rengi.</td>
+          </tr>
+          <tr style="background-color: #fafafa;">
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>int_col</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın iç
+              mekan/döşeme rengi.</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>accident</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın geçmişinde
+              raporlanmış bir kaza veya hasar olup olmadığı durumu.</td>
+          </tr>
+          <tr style="background-color: #fafafa;">
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>clean_title</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Kategorik
+              (String)</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın
+              ruhsat/unvan durumunun temiz (sorunsuz) olup olmadığını belirtir.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              <strong>price</strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Sayısal (Float)
+            </td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Aracın dolar ($)
+              cinsinden satış fiyatı. (İlk adımda metinden sayıya dönüştürdük).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        1. Projenin Amacı</h4>
+      <p style="margin-top: 0;">Bu projenin temel amacı, ikinci el araçların
+        sahip olduğu özellikler (marka, model, üretim yılı, kilometre, yakıt
+        türü, vites tipi vb.) ile piyasa fiyatları arasındaki ilişkiyi makine
+        öğrenmesi algoritmaları kullanarak analiz etmektir. Sistem, girilen araç
+        özelliklerine göre en gerçekçi tahmini satış fiyatını hesaplayarak hem
+        alıcılar hem de satıcılar için karar destekleyici bir referans modeli
+        sunmayı hedeflemektedir.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 25px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        2. Projenin Kapsamı</h4>
+      <ul style="padding-left: 20px; margin: 10px 0;">
+        <li style="margin-bottom: 10px;"><strong>Veri Ön İşleme (Data
+            Preprocessing):</strong> Veri setindeki eksik, hatalı veya tutarsız
+          verilerin temizlenmesi. Kategorik değişkenlerin sayısal formatlara
+          dönüştürülmesi (Encoding) ve sürekli değişkenlerin ölçeklendirilmesi.
+        </li>
+        <li style="margin-bottom: 10px;"><strong>Keşifçi Veri Analizi
+            (EDA):</strong> Veri setindeki özelliklerin dağılımlarının ve fiyat
+          değişkeni ile olan korelasyonlarının görselleştirilerek incelenmesi.
+        </li>
+        <li style="margin-bottom: 10px;"><strong>Model Geliştirme:</strong>
+          Problemin doğasına uygun olarak Doğrusal Regresyon ile birlikte Karar
+          Ağaçları veya Rastgele Orman (Random Forest) gibi ağaç tabanlı
+          algoritmaların eğitilmesi.</li>
+      </ul>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0 15px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        8 Haftalık Akademik Plan</h4>
+      <table
+        style="width: 100.134%; border-collapse: collapse; margin-top: 15px; border: 1px solid rgb(221,221,221); background-color: #ffffff; height: 513.267px;">
+        <thead>
+          <tr style="height: 50.5667px;">
+            <th
+              style="border: 1px solid rgb(221,221,221); padding: 12px; text-align: left; background: #8b0000; color: #ffffff; font-weight: bold; width: 20.0079%;">
+              Hafta</th>
+            <th
+              style="border: 1px solid rgb(221,221,221); padding: 12px; text-align: left; background: #8b0000; color: #ffffff; font-weight: bold; width: 80.15%;">
+              Planlanan Faaliyetler ve Akademik Süreç</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #ffffff; height: 51px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>1. Hafta</strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+              Veri setinin temin edilmesi ve çalışma ortamının (Python,
+              Scikit-learn vb.) kurulumu.</td>
+          </tr>
+          <tr style="background-color: #f9f9f9; height: 51px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>2. Hafta</strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+              Veri setinin yapısal incelemesi ve eksik/hatalı (NaN) değerlerin
+              temizlenmesi (Data Cleaning).</td>
+          </tr>
+          <tr style="background-color: #ffffff; height: 51px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>3. Hafta</strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+              Keşifçi Veri Analizi (EDA) ve değişkenler arası korelasyonların
+              görselleştirilmesi.</td>
+          </tr>
+          <tr style="height: 51px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>4. Hafta<br></strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+              Özellik Mühendisliği (Feature Engineering), aykırı değer yönetimi
+              ve kategorik veri dönüşümleri.</td>
+          </tr>
+          <tr style="background-color: #f9f9f9; height: 56px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>5. Hafta</strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+              Temel makine öğrenmesi modelinin (Multiple Linear Regression)
+              kurulması ve ilk eğitim süreci.</td>
+          </tr>
+          <tr style="height: 76.0667px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>6. Hafta<br></strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+               Alternatif modellerin (Decision Tree, Random Forest vb.)
+              geliştirilmesi ve hiperparametre optimizasyonu.</td>
+          </tr>
+          <tr style="height: 50.5667px;">
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 20.0079%;">
+              <strong>7. Hafta<br></strong></td>
+            <td
+              style="border: 1px solid rgb(221,221,221); padding: 12px; width: 80.15%;">
+              Modellerin hata metrikleri (MAE, RMSE, R²) üzerinden performans
+              testleri ve karşılaştırmalı analizi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding: 25px; font-size: 15px;"><img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/hafta1%20%281%29.png"
+        alt="gantt1" width="1024" height="768"></div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #e3f2fd; padding: 20px 25px; border-bottom: 2px solid #b3cde3; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        2. Hafta: Veri İncelemesi ve Proje Şemaları</h3>
+    </div>
+    <div
+      style="padding-top: 25px; padding-right: 25px; padding-bottom: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0px 15px; font-weight: bold; border-left: 4px solid rgb(139,0,0);">
+        Haftalık Şema (Gantt Chart) - I</h4>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/hafta2%20%282%29.png"
+        alt="gantt2" width="1024" height="768"><br><br>
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #fffbf0; padding: 20px 25px; border-bottom: 2px solid #ffeaa7; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        3. Hafta: Veri Ön İşleme ve Temizleme</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        <img class="img-fluid"
+          src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/HAFTA3%20%284%29.png"
+          alt="gantt3" width="1024" height="768"></h4>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        1. Veri Seçimi ve Ön İşleme (Data Selection &amp; Preprocessing)</h4>
+      <p style="margin: 0;">İkinci el araç satışlarına ilişkin veritabanı
+        kaynaklı veri kümesi projeye dahil edilmiştir. Ham veri setindeki fiyat
+        ve kilometre gibi sayısal olması gereken öznitelikler, içerdikleri "$",
+        "," ve "mi." gibi semboller nedeniyle sisteme metin olarak
+        kaydedilmişti. Bu yapısal bozukluklar temizlenerek veri sayısal formata
+        dönüştürülmüştür.</p>
+      <br>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        2. Eksik Veri Yönetimi ve Veri Dönüştürme (Data Transformation)</h4>
+      <p style="margin: 0;">Veri setindeki eksik (NaN) değerler tespit
+        edilmiştir. Veri kaybını önlemek amacıyla sayısal değişkenlerdeki
+        boşluklar medyan ile, kategorik değişkenlerdeki boşluklar ise mod ile
+        doldurulmuştur. Ardından, marka ve yakıt türü gibi kategorik veriler
+        algoritmaların işleyebileceği sayısal etiketlere dönüştürülmüştür.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        <img class="img-fluid"
+          src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20163712.png"
+          alt="1" width="463" height="312"></h4>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        3. Tanımlayıcı Veri Madenciliği ve Keşifçi Veri Analizi (EDA)</h4>
+      <p style="margin: 0;">Veri madenciliği algoritmalarının tanımlayıcı
+        yaklaşımı kullanılarak veri setinin karakteri ortaya çıkarılmıştır.
+        Marka frekansları, yakıt türü dağılımları ve kaza/hasar durumları
+        görselleştirilmiştir.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20163954.png"
+        alt="2" width="911" height="505"><img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20164232.png"
+        alt="4" width="1150" height="581"><img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20164315.png"
+        alt="6" width="902" height="565">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 30px 0px 10px; font-weight: bold; border-left: 4px solid rgb(139,0,0);">
+        4. Gelişmiş İstatistiksel Görselleştirme ve Standardizasyon</h4>
+      <p style="margin: 0;">Kutu grafikleri ile fiyat ve kilometre
+        değişkenlerindeki aykırı değerler tespit edilmiştir. Modelin farklı
+        ölçeklerdeki değişkenlerden etkilenmemesi için özellik ölçeklendirme
+        uygulanmıştır. Korelasyon ısı haritası ile değişkenlerin birbirleri ve
+        hedef değişken ile ilişkileri haritalandırılmıştır.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20164138.png"
+        alt="ısı" width="893" height="506">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #fffbf0; padding: 20px 25px; border-bottom: 2px solid #ffeaa7; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        4. Hafta: Özellik Mühendisliği ve Aykırı Değer Yönetimi</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        <img class="img-fluid"
+          src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/HAFTA3%20%285%29.png"
+          alt="gantt4" width="1024" height="768"></h4>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Veri Dönüştürme ve Özellik Mühendisliği</h4>
+      <p style="margin: 0;">Bilgi keşfi sürecinin kritik fazlarından olan veri
+        dönüştürme aşamasında, modelin genelleme yeteneğini artırmak amacıyla
+        özellik mühendisliği teknikleri uygulanmıştır.</p>
+      <table
+        style="border-collapse: collapse; width: 269.033%; height: 579.222px;"
+        border="1">
+        <colgroup>
+          <col style="width: 0.303018%;">
+          <col style="width: 0.129865%;">
+          <col style="width: 2.07783%;">
+          <col style="width: 2.51072%;">
+          <col style="width: 3.2899%;">
+          <col style="width: 2.38085%;">
+          <col style="width: 3.46306%;">
+          <col style="width: 3.11675%;">
+          <col style="width: 1.64495%;">
+          <col style="width: 2.42414%;">
+          <col style="width: 4.28553%;">
+          <col style="width: 5.80062%;">
+          <col style="width: 1.51509%;">
+          <col style="width: 4.58855%;">
+          <col style="width: 5.54089%;">
+          <col style="width: 6.53652%;">
+          <col style="width: 6.75296%;">
+          <col style="width: 7.96503%;">
+          <col style="width: 6.40666%;">
+          <col style="width: 8.22476%;">
+          <col style="width: 8.22476%;">
+          <col style="width: 6.75296%;">
+          <col style="width: 4.58855%;">
+          <col style="width: 1.51509%;">
+        </colgroup>
+        <tbody>
+          <tr style="height: 53px;">
+            <th> </th>
+            <th> </th>
+            <th>brand</th>
+            <th>model</th>
+            <th>milage</th>
+            <th>engine</th>
+            <th>ext_col</th>
+            <th>int_col</th>
+            <th>price</th>
+            <th>car_age</th>
+            <th>fuel_type_E85 Flex Fuel</th>
+            <th>fuel_type_Gasoline</th>
+            <th>...</th>
+            <th>transmission_F</th>
+            <th>transmission_M/T</th>
+            <th>transmission_Manual</th>
+            <th>transmission_Manual, 6-Spd</th>
+            <th>transmission_SCHEDULED FOR OR IN PRODUCTION</th>
+            <th>transmission_Single-Speed Fixed Gear</th>
+            <th>transmission_Transmission Overdrive Switch</th>
+            <th>transmission_Transmission w/Dual Shift Mode</th>
+            <th>transmission_Variable</th>
+            <th>transmission_–</th>
+            <td> </td>
+          </tr>
+          <tr style="height: 130px;">
+            <td> </td>
+            <th> </th>
+            <th>0</th>
+            <td>Ford</td>
+            <td>Utility Police Interceptor Base</td>
+            <td>51000.0</td>
+            <td>300.0HP 3.7L V6 Cylinder Engine Flex Fuel Capa...</td>
+            <td>Black</td>
+            <td>Black</td>
+            <td>10300.0</td>
+            <td>11</td>
+            <td>True</td>
+            <td>False</td>
+            <td>...</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+          </tr>
+          <tr style="height: 79px;">
+            <td> </td>
+            <th> </th>
+            <th>1</th>
+            <td>Hyundai</td>
+            <td>Palisade SEL</td>
+            <td>34742.0</td>
+            <td>3.8L V6 24V GDI DOHC</td>
+            <td>Moonlight Cloud</td>
+            <td>Gray</td>
+            <td>38005.0</td>
+            <td>3</td>
+            <td>False</td>
+            <td>True</td>
+            <td>...</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+          </tr>
+          <tr style="height: 53px;">
+            <td> </td>
+            <th> </th>
+            <th>2</th>
+            <td>Lexus</td>
+            <td>RX 350 RX 350</td>
+            <td>22372.0</td>
+            <td>3.5 Liter DOHC</td>
+            <td>Blue</td>
+            <td>Black</td>
+            <td>54598.0</td>
+            <td>2</td>
+            <td>False</td>
+            <td>True</td>
+            <td>...</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+          </tr>
+          <tr style="height: 155px;">
+            <td> </td>
+            <th> </th>
+            <th>3</th>
+            <td>INFINITI</td>
+            <td>Q50 Hybrid Sport</td>
+            <td>88900.0</td>
+            <td>354.0HP 3.5L V6 Cylinder Engine Gas/Electric H...</td>
+            <td>Black</td>
+            <td>Black</td>
+            <td>15500.0</td>
+            <td>9</td>
+            <td>False</td>
+            <td>False</td>
+            <td>...</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+          </tr>
+          <tr style="height: 108px;">
+            <td> </td>
+            <th> </th>
+            <th>4</th>
+            <td>Audi</td>
+            <td>Q3 45 S line Premium Plus</td>
+            <td>9835.0</td>
+            <td>2.0L I4 16V GDI DOHC Turbo</td>
+            <td>Glacier White Metallic</td>
+            <td>Black</td>
+            <td>34999.0</td>
+            <td>3</td>
+            <td>False</td>
+            <td>True</td>
+            <td>...</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+            <td>False</td>
+          </tr>
+        </tbody>
+      </table>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Aykırı Değer Yönetimi</h4>
+      <p style="margin: 0;">Keşifçi veri analizi aşamasında tespit edilen
+        kilometre ve fiyat değişkenlerindeki uç değerler, Çeyrekler Arası
+        Açıklık (IQR) yöntemi ile analiz edilmiştir. Veri bütünlüğünü korumak
+        adına uç değerler istatistiksel sınırlara baskılanmıştır.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20164420.png"
+        alt="aykırı" width="1140" height="843">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Özellik Çıkarımı ve Kategorik Dönüşüm</h4>
+      <p style="margin: 0;">Mevcut veriden yeni bağlam yaratılarak özellik
+        çıkarımı yapılmıştır. Kategorik değişkenlerin sayısallaştırılmasında
+        One-Hot Encoding yöntemi uygulanmış, sahte korelasyonların önüne
+        geçilmiştir.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20164618.png"
+        alt="ısı2" width="898" height="794">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #f0f8ff; padding: 20px 25px; border-bottom: 2px solid #d1ecf1; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        5. Hafta: Temel Makine Öğrenmesi Modeli</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        <img class="img-fluid"
+          src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/HAFTA3%20%286%29.png"
+          alt="gantt5" width="1024" height="768"></h4>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Kestirimci Veri Madenciliği ve Çoklu Doğrusal Regresyon</h4>
+      <p style="margin: 0;">Ön işleme ve özellik mühendisliği adımları
+        tamamlanan veri seti üzerinde, hedef değişken olan fiyatı tahminlemek
+        amacıyla kestirimci veri madenciliği yöntemleri uygulanmıştır. Hedef
+        değişkenin sürekli olması nedeniyle çoklu doğrusal regresyon modeli
+        tercih edilmiştir.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Eğitim ve Test Seti Ayrımı</h4>
+      <p style="margin: 0;">Modelin ezberleme yapmasını engellemek için veri
+        kümesi %80 eğitim ve %20 test seti olacak şekilde ayrılmıştır. Model,
+        eğitim seti üzerindeki bağımsız değişkenler ile hedef değişken
+        arasındaki lineer ilişki katsayılarını hesaplayarak eğitilmiştir.</p>
+      <pre class="language-markup"><code>--- Çoklu Doğrusal Regresyon Model Başarımı ---
+R-Kare (R2) Skoru: 0.7886
+Ortalama Mutlak Hata (MAE): $7795.53
+Kök Ortalama Kare Hata (RMSE): $11965.05</code></pre>
+      <br>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Performans Metrikleri ve Görselleştirme</h4>
+      <p style="margin: 0;">Modelin kestirim performansı R-Kare, MAE ve RMSE
+        metrikleri ile değerlendirilmiştir. Gerçek fiyatlar ile tahmin edilen
+        fiyatlar arasındaki ilişki saçılım grafiği ile görselleştirilmiştir.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20165412.png"
+        alt="regresyon  -" width="945" height="584">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #fef2f2; padding: 20px 25px; border-bottom: 2px solid #f8d7da; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        6. Hafta: Alternatif Modeller ve Optimizasyon</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        <img class="img-fluid"
+          src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/HAFTA3%20%289%29.png"
+          alt="6" width="1024" height="768"></h4>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Ağaç Tabanlı Modeller</h4>
+      <p style="margin: 0;">Doğrusal regresyonun non-lineer ilişkileri
+        yakalamada yetersiz kalma ihtimaline karşı, karar ağacı tabanlı modeller
+        geliştirilmiştir. Temel karar ağacı modeli yüksek varyans eğilimi
+        gösterse de, rastgele orman algoritması ile bu sorun aşılmıştır.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Rastgele Orman ve Topluluk Öğrenmesi</h4>
+      <p style="margin: 0;">Çok sayıda karar ağacının bir araya getirildiği
+        rastgele orman modeli, bootstrap aggregating yöntemi ile varyansı
+        düşürmüştür. Her ağaç farklı alt veri seti ve özellik grubuyla
+        eğitilmiştir.</p>
+      <pre class="language-markup"><code>--- Karar Ağacı (Decision Tree) Başarımı ---
+R2 Skoru: 0.5336
+MAE: $11503.73
+
+--- Rastgele Orman (Random Forest) Başarımı ---
+R2 Skoru: 0.7212
+MAE: $9304.87
+
+Hiperparametre optimizasyonu (Grid Search) başlatılıyor... (Bu işlem donanıma bağlı olarak biraz sürebilir)
+--- Optimize Edilmiş Random Forest Başarımı ---
+En İyi Parametreler: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 100}
+Yeni R2 Skoru: 0.7212
+Yeni MAE: $9304.87</code></pre>
+      <br>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Hiperparametre Optimizasyonu</h4>
+      <p style="margin: 0;">GridSearchCV yöntemi ile algoritmanın
+        hiperparametreleri optimize edilmiştir. Ağaç sayısı, maksimum derinlik
+        ve minimum örnek sayısı gibi parametreler 3-katlı çapraz doğrulama ile
+        test edilmiştir. Özellik önem dereceleri analizi yapılmıştır.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20165753%20%282%29.png"
+        alt="hiperparameters" width="1141" height="471">
+    </div>
+  </div>
+  <br>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #f8fff8; padding: 20px 25px; border-bottom: 2px solid #d4edda; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        7. Hafta: Modellerin Karşılaştırmalı Analizi</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        <img class="img-fluid"
+          src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/HAFTA3%20%2810%29.png"
+          alt="7" width="1024" height="768"></h4>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Performans Metrikleri Karşılaştırması</h4>
+      <p style="margin: 0;">Çoklu doğrusal regresyon, karar ağacı ve optimize
+        edilmiş rastgele orman modellerinin kestirim performansları
+        karşılaştırmalı olarak analiz edilmiştir. Modellerin başarım
+        değerlendirmesinde MAE, RMSE ve R-Kare metrikleri kullanılmıştır.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Modellerin Başarı Sıralaması</h4>
+      <p style="margin: 0;">Doğrusal ve non-lineer modeller karşılaştırılmıştır.
+        Tekil karar ağacı aşırı öğrenme sorunu yaşamış, optimize edilmiş
+        rastgele orman en üstün performansı göstermiştir.</p>
+      <table style="border-collapse: collapse; width: 100.016%;" border="1">
+        <colgroup>
+          <col style="width: 19.9543%;">
+          <col style="width: 19.9543%;">
+          <col style="width: 19.9543%;">
+          <col style="width: 19.9543%;">
+          <col style="width: 19.9543%;">
+        </colgroup>
+        <tbody>
+          <tr>
+            <td> </td>
+            <th>Model</th>
+            <th>MAE</th>
+            <th>RMSE</th>
+            <th>R2</th>
+          </tr>
+          <tr>
+            <th>0</th>
+            <td>Çoklu Doğrusal Regresyon</td>
+            <td>7795.533132</td>
+            <td>11965.045780</td>
+            <td>0.788635</td>
+          </tr>
+          <tr>
+            <th>2</th>
+            <td>Rastgele Orman (Random Forest - Optimize)</td>
+            <td>9304.874850</td>
+            <td>13741.624979</td>
+            <td>0.721208</td>
+          </tr>
+          <tr>
+            <th>1</th>
+            <td>Karar Ağacı (Decision Tree)</td>
+            <td>11503.731920</td>
+            <td>17773.860731</td>
+            <td>0.533591</td>
+          </tr>
+        </tbody>
+      </table>
+      <br>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Görselleştirilmiş Karşılaştırma</h4>
+      <p style="margin: 0;">R-Kare ve MAE metriklerinin çubuk grafikleri ile
+        modeller arasındaki farklar görselleştirilmiştir. Rastgele orman
+        modelinin varyansı düşürme başarısı vurgulanmıştır.</p>
+      <img class="img-fluid"
+        src="https://sanalogrenme.bartin.edu.tr/draftfile.php/374/user/draft/339753842/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-03-26%20170041%20%281%29.png"
+        alt="difference-graph" width="1137" height="423">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #fffbf0; padding: 20px 25px; border-bottom: 2px solid #fff3cd; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        8. Hafta: Sınıflandırma ve Confusion Matrix Analizi</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Sınıflandırma Problemi ve Hedef Etiketler</h4>
+      <p style="margin: 0;">Bu haftada fiyatı doğrudan tahminlemek yerine, araçları fiyat seviyelerine göre sınıflandırmak hedeflendi. Fiyat değişkeni quantile tabanlı olarak “Düşük / Orta / Yüksek” sınıflarına ayrıldı. Böylece benzer fiyat segmentlerini ayıran çok sınıflı bir problem oluşturuldu.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Random Forest ile Modelleme ve Değerlendirme</h4>
+      <p style="margin: 0;">Veri seti stratify edilerek eğitim ve test gruplarına ayrıldı. Random Forest sınıflandırma modeli eğitildi ve başarı ölçümü için Accuracy ve Weighted F1 metrikleri kullanıldı. Sınıflar arası dengesizlik etkisini azaltmak için ağırlıklı F1 skoru özellikle vurgulandı.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Confusion Matrix ile Hata Analizi</h4>
+      <p style="margin: 0;">Confusion Matrix görselleştirmesi ile sınıflar arasındaki karışma noktaları analiz edildi. Düşük, orta ve yüksek fiyat gruplarında doğru sınıflandırma sayıları ve hatalı geçişler görüldü. Bu analiz, modelin hangi segmentlerde daha güçlü olduğunu ortaya koydu.</p>
+      <img class="img-fluid" src="" alt="classification-report" width="1024" height="576">
+      <br><br>
+      <img class="img-fluid" src="" alt="confusion-matrix" width="1024" height="576">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #fffbf0; padding: 20px 25px; border-bottom: 2px solid #fff3cd; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        9. Hafta: Modelin Servis Edilmesi ve Uygulama Entegrasyonu</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Modelin Uygulamaya Alınması</h4>
+      <p style="margin: 0;">Bu haftada main.ipynb dışında kalan "uygulamaya alma" kısmı ele alındı. Eğitilen modelin sadece not defteri içinde kalmaması, kullanıcı girdisiyle çalışabilen bir yapıya dönüştürülmesi hedeflendi. Bu nedenle model, uygulama tarafında tekrar kullanılabilecek şekilde paketlendi.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Eğitim Akışı (train_model.py)</h4>
+      <p style="margin: 0;">Eğitim tarafında veri seti okunmuş, fiyat bilgisi sayısal hale getirilmiş ve eksik fiyatlar temizlenmiştir. Ardından X ve y ayrımı yapılarak Random Forest modeli eğitilmiştir. Eğitim sürecinde add_features fonksiyonu ile milage temizliği ve car_age özelliği otomatik üretilmiştir.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Pipeline ile Tutarlılık ve Model Kaydetme</h4>
+      <p style="margin: 0;">Sayısal alanlarda medyan, kategorik alanlarda en sık değer ile doldurma ve One-Hot Encoding adımları Pipeline içerisine alınmıştır. Böylece eğitim ve tahmin aşamaları arasında tutarlılık korunmuş, model model.pkl olarak kaydedilerek yeniden yüklenebilir hale getirilmiş ve gerçek girdilerle çalışan bir karar destek sistemi oluşturulmuştur.</p>
+      <img class="img-fluid" src="" alt="model-service" width="1024" height="576">
+      <br><br>
+      <img class="img-fluid" src="" alt="pipeline" width="1024" height="576">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #f0f8ff; padding: 20px 25px; border-bottom: 2px solid #dbe9ff; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        10. Hafta: Kümeleme Analizi ve Segmentasyon</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Gözetimsiz Öğrenme ve Kümelemenin Amacı</h4>
+      <p style="margin: 0;">Bu haftada etiketli veri olmadan araçların benzerliklerine göre gruplandırılması hedeflendi. Fiyat, kilometre ve araç yaşı gibi değişkenler kullanılarak anlamlı segmentler oluşturuldu.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        K-Means ve Dirsek (Elbow) Yöntemi</h4>
+      <p style="margin: 0;">K değerini belirlemek için farklı küme sayıları denenmiş ve inertia değerleri karşılaştırılmış, dirsek noktası uygun küme sayısı olarak seçilmiştir. Değişkenler ölçeklendirilerek mesafe tabanlı algoritmanın daha dengeli çalışması sağlanmıştır.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Kümelerin Yorumlanması ve Görselleştirme</h4>
+      <p style="margin: 0;">Oluşan kümeler düşük, orta ve yüksek fiyat profilleri ile kilometre-yaş kombinasyonlarına göre yorumlandı. Saçılım grafiği üzerinden kümeler görselleştirilerek segmentlerin ayırt edilebilirliği incelendi.</p>
+      <img class="img-fluid" src="" alt="elbow" width="1024" height="576">
+      <br><br>
+      <img class="img-fluid" src="" alt="clusters" width="1024" height="576">
+    </div>
+  </div>
+  <div
+    style="margin-bottom: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
+    <div
+      style="background: #f8fff8; padding: 20px 25px; border-bottom: 2px solid #d4edda; border-radius: 12px 12px 0 0;">
+      <h3
+        style="margin: 0; color: #8b0000; font-size: 22px; font-weight: bold;">
+        11. Hafta: Streamlit ile Web Uygulaması</h3>
+    </div>
+    <div style="padding: 25px; font-size: 15px;">
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 0 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Uygulama Hedefi ve Mimarisi</h4>
+      <p style="margin: 0;">Bu haftada eğitilen modelin kullanıcıyla etkileşime girebildiği bir arayüze taşınması amaçlandı. Streamlit kullanılarak, veri girişleri ile anlık fiyat tahmini üreten hafif ve hızlı bir web uygulaması geliştirildi. Böylece model, gerçek kullanım senaryosuna uygun hale getirildi.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Modelin Yüklenmesi ve Tahmin Akışı</h4>
+      <p style="margin: 0;">Uygulama açılışında model.pkl dosyası yüklenerek yeniden eğitim gerektirmeden tahmin akışı sağlandı. Kullanıcının girdiği özellikler, eğitimde kullanılan dönüşüm adımlarıyla aynı sırada işlenerek pipeline üzerinden modele aktarılıyor ve tek satırlık bir tahmin çıktısı üretiliyor.</p>
+      <h4
+        style="color: #8b0000; font-size: 16px; margin: 20px 0 10px 0; font-weight: bold; border-left: 4px solid #8B0000; padding-left: 12px;">
+        Arayüz Tasarımı ve Kullanıcı Deneyimi</h4>
+      <p style="margin: 0;">Form alanları sade bir ızgara yapısında sunuldu; marka, model, yakıt türü, kilometre ve araç yaşı gibi temel özellikler kolayca girilebilir hale getirildi. Hızlı kullanım senaryosu için "Hızlı Mod" seçeneği eklenerek varsayılan değerlerle tek tıkta tahmin alınması sağlandı. Sonuç bölümü görsel olarak ayrıştırılarak kullanıcıya net bir çıktı sunuldu.</p>
+      <img class="img-fluid" src="" alt="streamlit-form" width="1024" height="576">
+      <br><br>
+      <img class="img-fluid" src="" alt="streamlit-result" width="1024" height="576">
+    </div>
+  </div>
+</div>
